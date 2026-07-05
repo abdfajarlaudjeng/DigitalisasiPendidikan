@@ -1,0 +1,115 @@
+<!DOCTYPE html>
+<html lang="id">
+<head>
+    <meta charset="UTF-8">
+    <title>Dashboard Pembelajaran Digitalisasi</title>
+    <style>
+        /* Struktur utama */
+        body { margin: 0; display: flex; flex-direction: column; height: 100vh; font-family: sans-serif; }
+
+        /* Header */
+        header { 
+            background: #2c3e50; color: white; padding: 15px; text-align: center; 
+            display: flex; align-items: center; justify-content: center; gap: 20px;
+        }
+        header img { height: 60px; }
+
+        /* Wadah untuk Sidebar dan Konten */
+        .wrapper { display: flex; flex-grow: 1; overflow: hidden; }
+
+        /* Sidebar */
+        #sidebar { 
+            width: 260px; background-color: #2c3e50; padding: 20px; 
+            display: flex; flex-direction: column; gap: 10px; overflow-y: auto;
+        }
+        #sidebar h2 { color: #2ecc71; text-align: center; font-size: 18px; }
+        .menu-btn { 
+            background-color: #3e5871; color: white; padding: 12px; 
+            text-decoration: none; border-radius: 2px; font-weight: bold; text-align: center;
+        }
+        .menu-btn:hover { background-color: #1abc9c; }
+
+        /* Area Konten */
+        #content-area { flex-grow: 1; padding: 20px; background-color: #f4f4f4; overflow-y: auto; }
+        .header-konten { display: flex; justify-content: space-between; align-items: center; margin-bottom: 10px; }
+        #display-frame { width: 100%; height: 75vh; border: none; background: white; }
+        
+        .btn-fs { 
+            background: #2c3e50; color: white; padding: 8px 15px; border: none; 
+            cursor: pointer; border-radius: 4px; font-weight: bold;
+        }
+        .btn-fs:hover { background: #1abc9c; }
+
+        /* Footer */
+        footer { 
+            background: #2c3e50; color: white; text-align: center; padding: 10px; font-size: 14px; 
+        }
+    </style>
+</head>
+<body>
+
+    <header>
+        <img src="https://upload.wikimedia.org/wikipedia/commons/e/e5/Lambang_Kabupaten_Donggala_%282015-sekarang%29.png" alt="Logo Donggala">
+        <div>
+            <h1 style="margin:0; font-size: 20px;">DINAS PENDIDIKAN PEMUDA DAN OLAHRAGA</h1>
+            <h2 style="margin:0; font-size: 16px;">KABUPATEN DONGGALA</h2>
+            <h2 style="margin:0; font-size: 10px;">Alamat : Jalan Pue Mami No.  Telpn(0457) 71461 Fax. 71462 Donggala</h2>             
+        </div>
+    </header>
+
+    <div class="wrapper">
+        <div id="sidebar">
+            <h2>Pilihan Materi</h2>
+            <a href="#" class="menu-btn" onclick="tampil('https://forms.gle/6KQ3SjtvhZV8wquB9')">PEMETAAN / SURVEY</a>
+            <a href="#" class="menu-btn" onclick="tampil('https://docs.google.com/document/d/e/2PACX-1vRcaEL9P4iDaBWEGxpAnlL-XJsTVsy8iyWuIIN3bpEwJ52Zo03a73zwE61wVA_sdP9I_9fl5CXwpeN2/pub')">MATERI MICROSITE S.ID</a>
+            <a href="#" class="menu-btn" onclick="tampil('')">MATERI PENGGUNAAN PID</a>
+            <a href="#" class="menu-btn" onclick="tampil('')">MATERI AKUN BELAJAR</a>
+            <a href="#" class="menu-btn" onclick="tampil('https://heyzine.com/flip-book/516930df71.html')">MATERI PENGGUNAAN AI(Artificial Intelligence)</a>
+            <a href="#" class="menu-btn" onclick="tampil('')">ASSEMBLER EDU</a>
+            <a href="#" class="menu-btn" onclick="tampil('')">CANVA</a>
+            <a href="#" class="menu-btn" onclick="tampil('')">WAYGROUND</a>
+            <a href="#" class="menu-btn" onclick="tampil('')">KAHOOT</a>
+            <a href="#" class="menu-btn" onclick="tampil('')">MPI</a>
+            <a href="#" class="menu-btn" onclick="tampil('')">LAB MAYA</a>
+            <a href="#" class="menu-btn" onclick="tampil('')">GAME EDUKASI</a>
+        </div>
+
+        <div id="content-area">
+            <div class="header-konten">
+                <h2 id="judul-materi">Silakan pilih materi di samping</h2>
+                <button class="btn-fs" onclick="toggleFullScreen()">Fullscreen</button>
+            </div>
+            <iframe id="display-frame" src="about:blank" allowfullscreen></iframe>
+        </div>
+    </div>
+
+    <footer>
+        &copy; 2026 Dinas Pendidikan Pemuda dan Olahraga Kabupaten Donggala
+        <p>TIM DIGITALISASI PEMBELAJARAN</p>
+    </footer>
+
+    <script>
+        function tampil(url) {
+            document.getElementById('display-frame').src = url;
+            document.getElementById('judul-materi').innerText = "MATERI PEMBELAJARAN DIGITALISASI";
+        }
+
+        function toggleFullScreen() {
+            var elem = document.getElementById("display-frame");
+            if (!document.fullscreenElement) {
+                if (elem.requestFullscreen) {
+                    elem.requestFullscreen();
+                } else if (elem.webkitRequestFullscreen) { /* Safari */
+                    elem.webkitRequestFullscreen();
+                } else if (elem.msRequestFullscreen) { /* IE11 */
+                    elem.msRequestFullscreen();
+                }
+            } else {
+                if (document.exitFullscreen) {
+                    document.exitFullscreen();
+                }
+            }
+        }
+    </script>
+</body>
+</html>
